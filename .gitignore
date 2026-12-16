@@ -1,0 +1,23 @@
+# PlatformIO build files
+.pio/
+build/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Compiled firmware
+*.bin
+*.elf
+*.hex
+*.o
+*.map
+
+# Local credentials and configuration
+.env
+.env.*
+secrets.h
+
+# Operating system files
+.DS_Store
+Thumbs.db
