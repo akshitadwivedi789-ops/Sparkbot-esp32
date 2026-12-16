@@ -20,7 +20,7 @@ Preferences prefs;
 WebServer server(80);
 
 const char* ssidSparkbot = "Sparkbot";
-const char* pwdSparkbot = "kiwiandcars";
+const char* pwdSparkbot = "YOUR_AP_PASSWORD"; // password for the access point can be chosen
 
 
 
@@ -81,7 +81,7 @@ int list_of_steps_for_divert[] = {1,2,3,4,5,6};
 
 int modeVisit[10] = {0};
 
-//STRESS CODE DATA
+// Guided relaxation prompts
 const char* openingQuotes[] = {
   "System overload. Reducing load.",
   "Too many processes. Stabilising.",
@@ -130,14 +130,14 @@ const char* step4_reality[] = {
 };
 
 const char* step5_divert[] = {
-  // engineering / systems brain hijacks
+  // Engineering-themed attention prompts
   "Imagine a CPU pipeline stalling because one instruction is missing.",
   "Think about how a bug would appear if RAM started corrupting randomly.",
   "Picture Sparkbot freezing mid-animation and trying to recover state.",
   "Visualise a robot trying to walk with one miscalibrated sensor.",
   "Imagine debugging this exact moment in your code as a state machine bug.",
 
-  // car / motion metaphors (your style)
+  // Automotive and motion metaphors
   "Think about how an engine misfires under inconsistent fuel timing.",
   "Picture a car trying to accelerate while braking at the same time.",
   "Imagine suspension overreacting to every small bump.",
@@ -154,7 +154,7 @@ const char* step5_divert[] = {
   "Let your attention jump somewhere random and don't control it.",
   "Stop thinking about structure, just observe one detail nearby.",
 
-  // slight absurdity (breaks loops fast)
+  // Imaginative attention prompts
   "Imagine a perfectly silent computer fan that still moves air.",
   "Picture a loading screen that never reaches 100% but keeps going anyway.",
   "Think about what a 'paused thought' would physically look like."
@@ -533,19 +533,6 @@ void gameStartPong(){
     vy = -vy;
     }
       
-  // if (dotx - 20 <= pongPaddleX + 20 &&
-  //   doty >= pongPaddleY &&
-  //   doty <= pongPaddleY + 100) {
-  //   vx = -vx;
-  //   scorePong++;
-  // }
-  // if (dotx + 20 >= pongPaddleX &&
-  //   doty >= pongPaddleY &&
-  //   doty <= pongPaddleX + 100) {
-  //   vx = -vx;
-  //   scorePong++;
-  //   }
-
 
   if (dotx - 15 <= pongPaddleX + 75 &&
     dotx + 15 >= pongPaddleX &&
@@ -1338,14 +1325,14 @@ void bleDetection(){
   }
 
   tft.setTextColor(TFT_WHITE, TFT_BLACK);
-   String totalBleHAHA = "Total: " + String(totalBle);
-      tft.drawString(String(totalBleHAHA), 70, 50);
-      String HiddenBleHAHA = "!name: " + String(hiddenBle);
-      tft.drawString(String(HiddenBleHAHA), 70, 70);
+   String totalBleLabel = "Total: " + String(totalBle);
+      tft.drawString(String(totalBleLabel), 70, 50);
+      String hiddenBleLabel = "!name: " + String(hiddenBle);
+      tft.drawString(String(hiddenBleLabel), 70, 70);
       tft.drawString("TOP 5", 270, 25);
       tft.drawLine(240, 35, 300, 35, TFT_WHITE);
       tft.drawLine(140, 30, 140, 270, TFT_CYAN);
-      //rightttt the bar graph
+      // RSSI bar graph
 
       for (int i = 0; i < totalBle - 1; i++) {
         for (int j = 0; j < totalBle - i - 1; j++) {
@@ -1442,7 +1429,7 @@ void wifiDetection(){
       }
    }
 
-   //projects -> SParkbot, robotic dog, driver, sm
+   
    tft.setTextColor(TFT_WHITE, TFT_BLACK);
    String totalNetworks = "Total: " + String(score);
       tft.drawString(totalNetworks, 70, 50);
@@ -1451,7 +1438,7 @@ void wifiDetection(){
       tft.drawString("TOP 5", 270, 25);
       tft.drawLine(240, 35, 300, 35, TFT_WHITE);
       tft.drawLine(140, 30, 140, 270, TFT_CYAN);
-      //rightttt the bar graph
+     
 
   tft.setTextColor(TFT_CYAN, TFT_BLACK);
   for (int i = 0; i < n - 1; i++) {
@@ -1473,7 +1460,7 @@ void wifiDetection(){
     tft.drawRect(320, 50 + i * 50, fullBarX, 20, TFT_CYAN);
     tft.drawString(String(network[i].rssi), 450, 60 + i * 50);
   }
-//lowkey bro, send random stuff to some random address 
+
   delay(2000);
   WiFi.scanDelete();
   WiFi.disconnect(true);
@@ -1509,8 +1496,8 @@ int retroScore = 0;
 int circleY = 170;
 
 
-void drawCharacter(int Y_smth){
-    tft.fillCircle(50, Y_smth, 20, TFT_WHITE);
+void drawCharacter(int characterY){
+    tft.fillCircle(50, characterY, 20, TFT_WHITE);
 }
 
 void jumpButton(){
@@ -1521,7 +1508,7 @@ void jumpButton(){
   tft.drawString("JUMP", 365, 275);
 }
 
-//for testing the actual button, ummm last time there was a crash but its alr.
+
 
 void jumpTest(){
     if(millis() - lastGame >= dinointerval){
@@ -1683,8 +1670,8 @@ void step5(){
   divertNextButton();
 }                      
 
-// host server, get maybe a word, display text. 
-// python course
+
+
 
 void step6(){
   tft.fillScreen(TFT_BLACK);
@@ -1772,10 +1759,8 @@ void faceSettingCode(){
 
 
 String controls[2] = {"UP", "DOWN"};
-uint8_t receiverAddress[] = {0x10, 0x20, 0xBA, 0x4D, 0xCE, 0x80}; 
+uint8_t receiverAddress[] = {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF};  // change depending on esp32's mac address
 
-//10:20:BA:4D:66:2C
-//10:20:BA:4D:CE:80
 void kiboSettingCode(){
   inSetting = false;
   WiFi.mode(WIFI_STA);
@@ -2286,9 +2271,6 @@ void loop() {
     }
   
 
-  //  if(currentMode == NOTES){
-  //     noteServer();
-  //   }
     
 
 
@@ -2400,37 +2382,6 @@ if(millis() - breakTimerLast >= breakInterval){
   } 
   
   
-  // 9!!!!! GET IT?????
-
-
-
-
-
-
-//to do:
-//-score tracking IMPORTANTE done
-//-retro= subesections so it has multiple games IMPORTANTE -> snake 
-//-retro = smoother UI for movement IMPORTANTE
-//-create-> more features IMPORTANTE
-
-
-//-more features in terminal mode 
-//-finish settings
-//-web server
-//-cars OBD port system
-
-
-//THINGS I WANNA add in MEMORY CUZ I AM TOO LAZY TO RN
-//-highest score  IMPORTANTE
-//-face mode IMPORTANTE
-//-usage + calc what i feel like per month or whatever
-//-settings IMPORTANTE
-//-log data
-//-remember states in memory e.g if i was at step 4 of stress divert mind
-//-most played game
-//-phone uploading projetcs list, when webserver gets involved.
-
-
 
 
 
